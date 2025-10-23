@@ -1,0 +1,42 @@
+stages:
+ 1-data_labeling:
+ cmd: python3 src/data/data_preparation.py
+ deps:
+ - src/data/data_preparation.py
+ - config.yaml 
+ 1-data_validation:
+ cmd: python3 src/data/UpdateData.py
+ deps:
+  - src/data/data_preparation.py
+ - src/data/UpdateData.py
+ - config.yaml
+2-model_initialisation:
+ cmd: python3 src/model/model_init.py
+ deps:
+ - src/model/model_init.py
+ - config.yaml
+
+2-model_train:
+ cmd: python3 src/model/model_train.py
+ deps:
+ - src/model/model_init.py
+ - src/model/model_train.py
+ - src/models/model_checkpoint.keras
+ - config.yaml
+
+2-model_validation:
+cmd: python3 src/model/model_val.py
+ deps:
+ - src/model/model_init.py
+ - src/model/model_train.py
+ -  src/model/model_val.py
+ - config.yaml
+
+3-test:
+ cmd: python3 src/test/model_testing.py
+ deps:
+ - src/model/model_init.py
+ - src/model/model_train.py
+ - src/models/model_checkpoint.keras
+ - src/model/model_testing.py
+ - config.yaml

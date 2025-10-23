@@ -1,0 +1,55 @@
+# Data configuration
+data:
+  pred_path : "./data_test/real_test_set"
+  save_path_train: "./data_origin/training_set"
+  save_path_test: "./data_origin/test_set"
+  training_set_path: "./data/training_set"
+  test_set_path: "./data/test_set"
+  categories:
+    - "benin"
+    - "malin"
+  class_names: ["benign","malignant"]
+
+# Model configuration
+model:
+  save_path: "./models"
+  architecture: "malin_Detection"
+  input_size: [124, 124, 3]
+  epochs: 10 
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: "adam"
+  num_classes: 2
+  
+
+# Data Augmentation
+augmentation:
+  shear_range : 0.15 
+  zoom_range : 0.2
+  horizontal_flip : True
+  enable : True 
+  rotation_range : 15
+  width_shift_range:  0.2
+  height_shift_range: 0.2
+  horizontal_flip: True
+  fill_mode : "nearest" 
+
+# Logging and monitoring
+logging:
+  log_dir: "./logs"
+  save_frequency: 1
+
+# Test Configuration
+test:
+  batch_size: 32
+  evaluation_metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+
+# Paths for scripts
+scripts:
+  data_augmentation_script: "./Skin-classification/src/data/data_preparation.py"
+  model_training_script: "./Skin-classification/src/model/model_train.py"
+  model_initialization_script: "./Skin-classification/src/model/model_init.py"
+  prediction_script: "./Skin-classification/src/test/model_testing.py"

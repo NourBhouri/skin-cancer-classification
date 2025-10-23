@@ -1,0 +1,6 @@
+[core]
+    no_scm = True
+    remote = remotedata
+['remote "remotedata"']
+    url = gdrive://1Nw2NBiAptoysp9sI8ENVdiZX1j_YFDSe
+    gdrive_acknowledge_abuse = true
